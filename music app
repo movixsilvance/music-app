@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Clone - Gemini Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { background-color: #0f0f0f; color: white; }
+        .sidebar-item:hover { background-color: #272727; }
+        .video-card:hover .video-thumbnail { border-radius: 0; transition: 0.3s; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb { background: #717171; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <nav class="fixed top-0 w-full bg-[#0f0f0f] flex justify-between items-center px-4 py-2 z-50">
+        <div class="flex items-center gap-4">
+            <i data-lucide="menu" class="cursor-pointer"></i>
+            <div class="flex items-center gap-1 cursor-pointer">
+                <i data-lucide="play" class="text-red-600 fill-red-600"></i>
+                <span class="text-xl font-bold tracking-tighter">YouTube</span>
+            </div>
+        </div>
+
+        <div class="flex items-center flex-1 justify-center max-w-2xl px-4">
+            <div class="flex w-full">
+                <input type="text" placeholder="Search" class="w-full bg-[#121212] border border-[#303030] rounded-l-full py-2 px-4 focus:border-blue-500 outline-none">
+                <button class="bg-[#222222] border border-l-0 border-[#303030] rounded-r-full px-5 hover:bg-[#272727]">
+                    <i data-lucide="search" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="ml-4 p-2 bg-[#181818] rounded-full hover:bg-[#272727] cursor-pointer">
+                <i data-lucide="mic" class="w-5 h-5"></i>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <i data-lucide="video" class="p-2 hover:bg-[#272727] rounded-full cursor-pointer"></i>
+            <i data-lucide="bell" class="p-2 hover:bg-[#272727] rounded-full cursor-pointer"></i>
+            <div class="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center text-sm font-bold">G</div>
+        </div>
+    </nav>
+
+    <div class="flex pt-14">
+        
+        <aside class="w-64 fixed left-0 h-screen overflow-y-auto hidden md:block px-3">
+            <div class="space-y-1 py-2">
+                <div class="sidebar-item flex items-center gap-5 p-2 rounded-lg bg-[#272727]"><i data-lucide="home"></i> Home</div>
+                <div class="sidebar-item flex items-center gap-5 p-2 rounded-lg"><i data-lucide="zap"></i> Shorts</div>
+                <div class="sidebar-item flex items-center gap-5 p-2 rounded-lg"><i data-lucide="layers"></i> Subscriptions</div>
+            </div>
+            <hr class="border-[#303030] my-2">
+            <div class="space-y-1">
+                <div class="sidebar-item flex items-center gap-5 p-2 rounded-lg"><i data-lucide="user-square"></i> You</div>
+                <div class="sidebar-item flex items-center gap-5 p-2 rounded-lg"><i data-lucide="history"></i> History</div>
+            </div>
+        </aside>
+
+        <main class="md:ml-64 w-full p-4">
+            <div class="flex gap-3 overflow-x-auto no-scrollbar mb-6 py-2">
+                <span class="bg-white text-black px-3 py-1 rounded-lg text-sm font-medium whitespace-nowrap">All</span>
+                <span class="bg-[#272727] hover:bg-[#3f3f3f] px-3 py-1 rounded-lg text-sm font-medium whitespace-nowrap cursor-pointer">Music</span>
+                <span class="bg-[#272727] hover:bg-[#3f3f3f] px-3 py-1 rounded-lg text-sm font-medium whitespace-nowrap cursor-pointer">Gaming</span>
+                <span class="bg-[#272727] hover:bg-[#3f3f3f] px-3 py-1 rounded-lg text-sm font-medium whitespace-nowrap cursor-pointer">Mixes</span>
+                <span class="bg-[#272727] hover:bg-[#3f3f3f] px-3 py-1 rounded-lg text-sm font-medium whitespace-nowrap cursor-pointer">Coding</span>
+                <span class="bg-[#272727] hover:bg-[#3f3f3f] px-3 py-1 rounded-lg text-sm font-medium whitespace-nowrap cursor-pointer">Live</span>
+            </div>
+
+            <div id="video-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                </div>
+        </main>
+    </div>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Mock Data for Videos
+        const videos = [
+            { id: 'dQw4w9WgXcQ', title: 'Never Gonna Give You Up', author: 'Rick Astley', views: '1.4B views', time: '14 years ago', thumb: 'https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg' },
+            { id: 'tgbNymZ7vqY', title: 'Bohemian Rhapsody - 4K Remaster', author: 'Queen Official', views: '1.6B views', time: '5 years ago', thumb: 'https://img.youtube.com/vi/tgbNymZ7vqY/maxresdefault.jpg' },
+            { id: 'fHI8X4OXW-Q', title: 'Lofi hip hop radio - beats to relax/study to', author: 'Lofi Girl', views: '668M views', time: 'Streaming', thumb: 'https://img.youtube.com/vi/jfKfPfyJRdk/maxresdefault.jpg' },
+            { id: '2Vv-BfVoq4g', title: 'Ed Sheeran - Perfect (Official Music Video)', author: 'Ed Sheeran', views: '3.4B views', time: '6 years ago', thumb: 'https://img.youtube.com/vi/2Vv-BfVoq4g/maxresdefault.jpg' },
+            { id: '9bZkp7q19f0', title: 'PSY - GANGNAM STYLE(강남스타일) M/V', author: 'officialpsy', views: '4.8B views', time: '11 years ago', thumb: 'https://img.youtube.com/vi/9bZkp7q19f0/maxresdefault.jpg' },
+            { id: 'kJQP7kiw5Fk', title: 'Luis Fonsi - Despacito ft. Daddy Yankee', author: 'Luis Fonsi', views: '8.2B views', time: '7 years ago', thumb: 'https://img.youtube.com/vi/kJQP7kiw5Fk/maxresdefault.jpg' },
+        ];
+
+        const grid = document.getElementById('video-grid');
+
+        videos.forEach(video => {
+            const card = `
+                <div class="video-card cursor-pointer group">
+                    <div class="relative">
+                        <img src="${video.thumb}" class="video-thumbnail w-full aspect-video object-cover rounded-xl group-hover:rounded-none transition-all duration-200">
+                        <span class="absolute bottom-2 right-2 bg-black text-white text-xs px-2 py-1 rounded">10:05</span>
+                    </div>
+                    <div class="flex gap-3 mt-3">
+                        <div class="w-9 h-9 bg-gray-600 rounded-full flex-shrink-0"></div>
+                        <div>
+                            <h3 class="font-bold text-sm leading-tight line-clamp-2">${video.title}</h3>
+                            <p class="text-gray-400 text-xs mt-1 hover:text-white">${video.author}</p>
+                            <p class="text-gray-400 text-xs">${video.views} • ${video.time}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            grid.innerHTML += card;
+        });
+    </script>
+</body>
+</html>
